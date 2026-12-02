@@ -1,0 +1,89 @@
+= Sharing Resources with Mule Domain Projects
+
+A Mule domain project holds shared connectors and global configurations. Mule applications linked to the domain use those resources.
+
+For how Mule runtime uses domain projects, see xref:mule-runtime::shared-resources.adoc[Shared Resources].
+
+== Before You Begin
+
+* xref:start-acb.adoc[Set up and access Anypoint Code Builder].
+* Create a workspace when the domain project and its applications are open together. See xref:start-workspaces.adoc[].
+
+[[create-domain-project]]
+== Create a Domain Project
+
+Create a domain project if several Mule applications use the same connectors and global configurations.
+
+. From *Create*, click *Create a Mule Domain Project*.
+. Set the project name, project location, Mule runtime, and Java version.
++
+To add the project to a new or existing workspace, see xref:start-workspaces.adoc#create-project-workspace[Create a Project in a Workspace].
+. Click *Create Project*.
+
+Anypoint Code Builder creates `src/main/mule/mule-domain-config.xml`. Opening that file opens *Project Properties* on *Global Elements*.
+
+Add the shared connectors and configurations on the domain project. See xref:int-global-config-elements.adoc[].
+
+[[link-app-in-workspace]]
+== Link an Application in the Workspace
+
+Associate a new Mule application with a domain project that is open in the same workspace.
+
+. From *Create*, click *Develop an Integration*.
++
+For the other fields in this form, see xref:int-create-integrations.adoc[Creating Integrations].
+. Select *Associate this Mule application with a domain project*.
+. From *Domain Project*, select the domain project.
++
+*Mule Runtime* and *Java Version* show *Picked from domain project*.
+. Click *Create Project*.
+
+Anypoint Code Builder adds the application to the same multi-root workspace as the domain project.
+
+On the application canvas, select the shared configuration from the component's *Configuration* list. In *Global Elements*, click *New Configuration*. Configurations that come from the domain are badged *Domain*.
+
+To change or remove the association later, open *Project Properties*, select *Mule Runtime & Java*, and select another domain or click *Remove Dependency*.
+
+[[link-domain-jar]]
+== Link a Domain Packaged as a JAR
+
+Link an application to a domain project that is packaged as a JAR file.
+
+. Open *Project Properties* for the application and select *Mule Runtime & Java*.
+. Click *Add Domain Dependency*.
+. In *Select Library Source*, select *Local File*.
+. In *Domain JAR File*, select the domain JAR.
++
+Group ID, Artifact ID, and Version are filled from the POM in the JAR.
+. Click *Apply*.
+
+[[run-linked-app]]
+== Run a Linked Application
+
+Right-click the application's configuration XML file and select *Mule* > *Run Mule Application*. You can also run this command:
+
+[source,command]
+----
+MuleSoft: Run Mule Application
+----
+
+[[export-deploy-publish]]
+== Export, Deploy, and Publish
+
+Export the application or the domain project from *Mule* > *Export Mule Project*. For export types and *Include Project Sources*, see xref:int-export-mule-project.adoc[].
+
+*Display Mule Project on CloudHub* and *Publish Mule Project to Exchange* are unavailable on a domain project. Both commands remain available on a linked application. See xref:int-deploy-mule-apps.adoc[] and xref:int-export-mule-project.adoc#publishable[Publish a Mule Project to Exchange].
+
+[[update-shared-configuration]]
+== Update a Shared Configuration
+
+A connector added to a domain project in the same workspace becomes available in the linked application. Its operations appear in *Add Component*.
+
+== See Also
+
+* xref:int-create-integrations.adoc[]
+* xref:int-global-config-elements.adoc[]
+* xref:int-versions.adoc[]
+* xref:int-export-mule-project.adoc[]
+* xref:start-workspaces.adoc#import-studio-workspace[Import an Anypoint Studio Workspace]
+* xref:mule-runtime::shared-resources.adoc[Shared Resources]
