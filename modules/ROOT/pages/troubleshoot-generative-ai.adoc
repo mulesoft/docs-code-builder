@@ -146,6 +146,16 @@ To resolve this error, you must:
 * Wait for the daily limit to reset, then retry.
 * Contact your Anypoint Platform organization administrator if the error persists.
 
+[[log-a-vibes-session]]
+== Log a MuleSoft Vibes Session
+
+To trace what MuleSoft Vibes did, turn on session logging. Logging captures the session, scrubs personal data, and turns itself off after 24 hours. Use *Copy Diagnostics* to share the trace with Support.
+
+[[context-and-gateway-errors]]
+== Context and Gateway Errors
+
+MuleSoft Vibes explains context-limit errors and gateway errors in plain language. When a long conversation is compacted, Vibes shows that it compacted the context. See xref:vibes-conversation-history.adoc[].
+
 == Java 17 Connector Compatibility Errors
 
 If MuleSoft Vibes generates a flow and you then see an `Unsupported class file version` build error, the generated `pom.xml` may reference connector versions that are not compatible with Mule runtime 4.6 and later, and Java 17.
@@ -157,4 +167,6 @@ To resolve this error, update the connector version in your `pom.xml` to a versi
 * xref:start-acb.adoc#log-in-to-anypoint-platform-from-the-ide[Log in to Anypoint Platform]
 * xref:start-configure-permissions.adoc#permissions[Anypoint Code Builder Permissions]
 * xref:vibes-create-integrations.adoc[]
+* xref:vibes-review-changes.adoc[]
+* xref:mulesoft-vibes.adoc#choose-vibes-model[Choose a Model]
 include::release-notes::partial$release-notes/rn-known-issues.adoc[tag=knownIssuesSeeAlsoLink]
