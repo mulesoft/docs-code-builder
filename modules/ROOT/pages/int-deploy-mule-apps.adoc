@@ -1,0 +1,91 @@
+= Deploying Mule Apps to CloudHub and CloudHub 2.0
+:page-aliases: deploy-a-mule-application-to-cloudhub.adoc, tut-af-deploy-am-flights.adoc
+
+You can use Anypoint Code Builder to deploy your Mule application to CloudHub.
+
+*Deply Mule Project on CloudHub* and *Publish Mule Project to Exchange* are unavailable on a domain project. Both commands remain available on a Mule application linked to a domain. See xref:int-domain-projects.adoc#export-deploy-publish[].
+
+[NOTE]
+====
+To deploy to Anypoint Platform Private Cloud Edition, export a deployable JAR and upload it to a hybrid server in Runtime Manager. `MuleSoft: Deploy to CloudHub` deploys to CloudHub or CloudHub 2.0. See xref:start-acb-pce.adoc#deploy-to-pce[].
+====
+
+== Before You Begin
+
+* xref:start-acb.adoc[Set up and access Anypoint Code Builder].
+* xref:int-create-integrations.adoc[Create an integration].
+* Install a REST client, such as Postman or AdvancedRestClient.
+
+== Deploy an App to CloudHub or CloudHub 2.0
+
+When you deploy an application to CloudHub or CloudHub 2.0, Anypoint Code Builder configures a default `deploy.json` or `deploy_ch2.json` file in your `src/main/resources` directory.
+If you intend to configure properties at deployment time, for example, 
+to xref:int-create-secure-configs.adoc[create secure properties], Anypoint Code Builder prompts you to modify `deploy.json` or `deploy_ch2.json` during the deployment process.
+
+[NOTE]
+--
+For CloudHub 2.0 deployments, you must update your `pom.xml` file:
+
+* Modify `groupId` to match your Anypoint Platform business group (organization) ID.
++
+For more information, see xref:access-management::managing-business-groups.adoc#find-business-group-id[Finding your Business Group ID].
+* Remove the `-SNAPSHOT` suffix from `version`.
+* Increment `version` when redeploying.
+--
+
+To deploy your app to CloudHub or CloudHub 2.0:
+
+// Open IDE
+// include::partial$acb-reusable-steps.adoc[tags="open-ide"]
+. Open any configuration XML file for the Mule app to deploy.
+. Click the image:icon-deploy.png["",20,20] (*Deploy to CloudHub*) icon.
++
+Alternatively, open the Command Palette and select `MuleSoft: Deploy to CloudHub`.
+// +
+// Pointer to Command Palette
+// include::partial$acb-reusable-steps.adoc[tags="open-command-palette"]
+. If prompted, click *Allow* to allow sign in using Anypoint Platform and select the business group.
+. Select a Business Group to use for deployment.
+. When prompted via the VS Code command palette, select the deployment target: *CloudHub 2.0* or *CloudHub 1.0*.
++
+If you select CloudHub 2.0, you are prompted to select the space to deploy your application, for example: “myprivspace”.
++
+If the project doesn't already have a `deploy.json` or `deploy_ch2.json` file, Anypoint Code Builder indicates that a deployment configuration file has been created and opens it for you to review, for example:
++
+image::int-deploy-json-desktop.png["Review deploy.json file"]
++
+For applications deployed to CloudHub 2.0, ensure that the deploy_ch2.json file contains the value for the deployment model. You can set this to the default value of *rolling*.
++
+The `applicationName` property defines part of the URL that you use to access your application on CloudHub.
++
+This name must be unique across all applications deployed to CloudHub.
+. After reviewing the deployment configuration, click *Deploy* to deploy the application to CloudHub or CloudHub 2.0. The VS Code status bar shows the progress of the deployment.
+. At the prompt, select the environment to deploy to.
++
+Anypoint Code Builder packages the application and deploys it to CloudHub or CloudHub 2.0.
+The Output panel opens with *Mule Maven Output* selected:
++
+image::int-deploy-output.png["Output panel with Mule Maven Output selected"]
+. After deployment completes, click *Open in Runtime Manager*.
++
+Your app opens in Runtime Manager in Anypoint Platform.
++
+The domain name of the application varies, but it follows a similar structure such as: `app-with-40-schedulers.us-w1.cloudhub.io`.
+. Open your preferred REST client and make a GET request to the domain name as 
+displayed in Runtime Manager, for example, `+http://app-with-100-schedulers.us-w1.cloudhub.io/api/flights+`.
+
+== Change a Value in deploy.json
+
+//shared 
+include::anypoint-code-builder::partial$acb-deployment.adoc[tags="deploy-json-edit"]
+
+== Deployment Properties 
+
+//shared 
+include::anypoint-code-builder::partial$acb-deployment.adoc[tags="deploy-json-config"]
+
+== See Also
+
+* xref:cloudhub::deploying-to-cloudhub.adoc[]
+* xref:cloudhub-2::ch2-deploy.adoc[]
+* xref:runtime-manager::index.adoc[]

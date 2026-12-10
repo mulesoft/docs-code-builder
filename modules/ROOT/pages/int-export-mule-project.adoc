@@ -1,0 +1,144 @@
+= Exporting Mule Projects
+:page-aliases: package-mule-application.adoc
+
+A Mule application is an integration or implementation application that runs on Mule runtime engine. To share the application across different teams, or to deploy the application elsewhere, you can export and package a snapshot of Mule application resources. Additionally, you can publish a Mule project to Exchange as either a template or an example.
+
+[[shareable]]
+== Shareable JAR
+
+A shareable JAR file is lightweight, packaging only the source code of the application. The source code includes configuration files but not libraries or other dependencies required for your application to run and deploy successfully.
+
+The shareable JAR includes:
+
+* The configuration XML and other files in the `src` folder, including resource files
+* `mule-artifact.json`
+* `pom.xml`
+
+Anypoint Code Builder generates the dependencies automatically based on the settings in the POM file (`pom.xml`). You or your teammates can import the JAR file and continue developing in Anypoint Code Builder or Anypoint Studio (Studio).
+
+To import a shareable JAR, see xref:int-import-mule-project.adoc#desktop-project-package[Import a Shareable Project JAR File into Anypoint Code Builder].
+
+[[deployable]]
+== Deployable JAR
+
+A deployable JAR file contains the compiled code and all dependencies. For a deployable JAR, you can select *Include project sources* while exporting the project so the JAR can be opened in Anypoint Code Builder or Studio and also used for deployment. When this option is selected, the JAR also includes the configuration XML and other files in the `src` folder (including resource files), `mule-artifact.json`, and `pom.xml`, the same project sources as in a shareable JAR. 
+
+You can deploy the JAR file to any supported environment, such as CloudHub or on-premises. To deploy to Anypoint Platform Private Cloud Edition, export a deployable JAR with *Include Project Sources* selected, and upload that JAR in Runtime Manager. See xref:start-acb-pce.adoc#deploy-to-pce[].
+* To deploy an app directly from Anypoint Code Builder, see xref:int-deploy-mule-apps.adoc[].
+* To deploy a JAR file to CloudHub, see xref:cloudhub::deploying-to-cloudhub.adoc[].
+
+For more information on deployment options, see xref:hosting-home::index.adoc#runtime-plane-hosting-options.adoc[Runtime Plane Hosting Options] and xref:mule-runtime::deploying.adoc[Deploy Mule Applications].
+
+Because Anypoint Code Builder projects are standard Maven projects, you don't have to export a JAR manually every time. A CI/CD pipeline can build and package the same project by running `mvn clean package` against the `pom.xml` file, then deploy the resulting JAR with the Mule Maven Plugin or Anypoint CLI, independent of the IDE.
+
+== Before You Begin
+
+* xref:start-acb.adoc[Set up and access Anypoint Code Builder].
+* xref:int-create-integrations.adoc[Create an integration].
+
+[[export-mule-project]]
+== Export Mule Project
+
+To create a deployable or shareable JAR file from your project:
+
+. Open the configuration XML file in a project for the Mule application to export.
+//. Right-click the configuration XML file in the Explorer and select *Export Mule Project*, or open the Command Palette and select `MuleSoft: Export Mule Project`.
++
+include::partial$acb-reusable-steps.adoc[tags="open-command-palette"]
+. Select the following command: 
++
+[source,command]
+----
+MuleSoft: Export Mule Project
+----
++
+. Alternatively, right-click the configuration XML file in the Explorer and select *Export Mule Project*.
+. In the Export Mule Project dialog, under *Select an Export Type*, choose one of the following:
++
+* *Deployable JAR* — Package the project for deployment to Mule runtime. You can select *Include Project Sources* to also include the configuration XML files, resource files, `mule-artifact.json`, and `pom.xml` in the JAR, making it possible to open the JAR in Anypoint Code Builder or Studio.
+* *Shareable JAR* — Package a lightweight version of the project for sharing. This option includes only the project source files, not compiled code or dependencies.
+. In *File Name*, enter a name for the exported file.
+. In *File Location*, enter or select the directory where you want to save the JAR file.
+. Click *Export*.
+. The terminal window opens automatically to provide the status of the packaging process, which includes execution of the export command, a scan for the project to export, and the packaging of the project snapshot into a JAR file.
+
+When you export an application linked to a domain project, the domain isn't included in the exported file. See xref:int-domain-projects.adoc#export-deploy-publish[].
+
+[[find-download-jar]]
+=== Find or download the JAR
+
+When packaging completes, find the JAR file by following the prompts that appear:
+
+* Click *Open Folder* to open the directory that contains the JAR file in the Explorer view.
+
+The terminal window also provides the path to the JAR, in the `/target` directory under your project folder. You can find the JAR file in the Explorer, under Java Projects:
+
+image::int-export-deployable.png["Deployable JAR file in the Java Projects folder"]
+
+[[publishable]]
+== Publish a Mule Project to Exchange
+
+You can publish a project as either a template or an example.
+
+A _project template_ is a pre-configured, reusable project setup that serves as a starting point for developing Mule applications. These templates provide a structured framework that includes common configurations, example code, and best practices.
+
+A _project example_ is a sample application that demonstrates specific functionalities or use cases. These examples provide practical, real-world scenarios to help developers implement various features and integrations.
+
+To publish a Mule project to Exchange as either a template or an example:
+
+. In Anypoint Code Builder, on the Explorer view, right-click on your root XML file, for example, `/src/main/mule/flights-implementation.xml`.
+. Select *Publish Mule Project to Exchange* from the options menu.
+
+. In the *Publish to Exchange* form, select an *Asset Type*.
++
+Select either an *Example* or a *Template*.
+. Ensure that the following fields contain the correct values for your asset:
++
+image::publish-project-to-exchange-dialog.png["Form for publishing a project to Exchange"]
++
+[%header,cols="20a,60a"]
+|===
+| Field Name | Field Value
+
+| *Asset Name* | Name that Exchange uses to identify the published project.
+| *Version* | Version number to display in the *Version* section of the page that Exchange creates for the asset.
+
+Use semantic versioning (`major.minor.patch`), for example `1.0.0` for a first-time publish. Increase the major version for breaking changes, the minor version for backward-compatible new features, and the patch version for fixes, so consumers of your asset can decide when to adopt a new version based on the type of change.
+
+If you are republishing the asset, Anypoint Code Builder automatically populates the *Version* field. You can change this number, but the republish fails if you use a version number that has already been used to publish a stable version of this asset.
+
+| *Description* | Optional description of your asset.
+| *Business Group* | Business unit in Anypoint Platform that the asset belongs to.
+| *Group ID* | ID of the business unit in Anypoint Platform that the asset belongs to.
+| *Artifact ID* | Unique ID that Exchange uses to identify the published asset. Use the default value unless a published asset has the same ID.
+|===
+
+. In *Advanced Options*, make sure that these fields contain the correct values for your asset:
++
+image::publish-project-to-exchange-advanced-dialog.png["Form for publishing a project to Exchange"]
++
+[%header,cols="20a,60a"]
+|===
+| Field Name | Field Value
+
+| *Tags* | Descriptors that Exchange uses to search for assets.
+| *Categories* | Category that was previously added to Exchange. Refer to the xref:exchange::to-manage-categories.adoc[] documentation to learn how to create Categories for your organization.
+|===
+
+. In *Advanced Options*, select the *Keep your local and published project in sync* checkbox to sync your local project information with the data you entered. If deselected, your project deploys with the provided data, but your local project doesn't include the updated information.
+. Click *Publish*.
+
+The publication of your project as a new asset begins. After publication succeeds, select *View Asset* to view the asset in Exchange.
+
+[[publish-reusable-logic]]
+== Publish Reusable Logic as a Dependency
+
+To prevent building the same logic across multiple projects, such as a common error handler, a logging framework, or a set of utility flows, package that logic as a Mule project and publish it to Exchange. Other projects can then add it as a xref:acb-external-libraries.adoc[Maven dependency] instead of duplicating the flows.
+
+== See Also
+
+* xref:int-import-mule-project.adoc[]
+* xref:mule-runtime::package-a-mule-application.adoc[Package a Mule Application]
+* xref:cloudhub::deploying-to-cloudhub.adoc[]
+* xref:int-deploy-mule-apps.adoc[]
+* xref:start-acb-pce.adoc#deploy-to-pce[]
