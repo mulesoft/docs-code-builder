@@ -1,7 +1,7 @@
 = MuleSoft Vibes Overview
 :page-aliases: api-ai-design-spec.adoc, learn-about-mulesoft-vibes.adoc
 
-MuleSoft Vibes plans, builds, and updates integrations and APIs in Anypoint Code Builder from natural language messages. Turn on Plan before Vibes edits the project, then accept or undo each file change. Vibes runs on the Agentforce Vibes harness and adds MuleSoft sign-in, tools, and skills so it works as an integration developer. Model calls go through the Salesforce LLM Gateway and the Einstein Trust Layer, inside the Salesforce Shared Trust Boundary.
+MuleSoft Vibes plans, builds, and updates integrations and APIs in Anypoint Code Builder from natural language messages. MuleSoft Vibes runs on the Agentforce Vibes harness and adds MuleSoft sign-in, tools, and skills so it works as an integration developer. Model calls go through the Salesforce LLM Gateway and the Einstein Trust Layer, inside the Salesforce Shared Trust Boundary.
 
 MuleSoft Vibes integrates with the xref:mulesoft-mcp-server::index.adoc[MuleSoft MCP Server], which provides a set of agentic tools that connect MuleSoft Vibes directly to your MuleSoft environment. Through this integration, MuleSoft Vibes can perform actions and retrieve data on your behalf, enabling capabilities such as:
 
@@ -28,7 +28,7 @@ NOTE: The MuleSoft Vibes assistant in Anypoint Code Builder is available on US, 
 
 MuleSoft Vibes helps you describe outcomes in plain language so it can plan changes, generate artifacts, and run permitted actions against your connected MuleSoft environment. Generated work stays in your project and is subject to the same governance as code you write manually.
 
-Models run within the Salesforce Shared Trust Boundary, and Vibes inherits the permissions of the user signed in to Anypoint Code Builder. For supported regions, prerequisites, and a full capability list, see <<before-you-begin-vibes>>.
+Models run within the Salesforce Shared Trust Boundary, and MuleSoft Vibes inherits the permissions of the user signed in to Anypoint Code Builder. For supported regions, prerequisites, and a full capability list, see <<before-you-begin-vibes>>.
 
 [[mcp-integration]]
 == MCP Servers and Agentic Tools
@@ -55,15 +55,13 @@ When you submit a prompt, MuleSoft Vibes processes it using one of the MuleSoft 
 
 Depending on your configuration, MuleSoft Vibes can:
 
-* Turn on *Plan* in the message box so Vibes proposes the change before it edits files. See xref:vibes-review-changes.adoc[].
 * Request approval before writing to your files.
 * Write automatically if *Auto-approve* is enabled in settings.
 
 [[plan-and-act-modes]]
 === Plan and Review Changes
 
-To get a proposal before Vibes edits the project, turn on *Plan* in the message box. After Vibes changes files, accept or undo them from the list in the chat. See xref:vibes-review-changes.adoc[].
-
+To get a proposal before MuleSoft Vibes edits the project, turn on *Plan* in the message box, and then accept or undo each file change. See xref:vibes-review-changes.adoc[].
 
 [[vibes-descriptive-ui]]
 === Modernize Flows with Descriptive UI
@@ -152,7 +150,7 @@ In the message box, open the model menu. *Sonnet 4.6* is one of the choices. If 
 [[vibes-autonomy]]
 === Choose MuleSoft Vibes Autonomy
 
-Choose approval for each action, auto-run for routine work, or bypass for tasks you trust. Bypass applies only to you. Vibes asks before it changes protected files, edits anything outside the open workspace, or runs a risky shell command. See xref:vibes-review-changes.adoc[].
+Choose approval for each action, auto-run for routine work, or bypass for tasks you trust. Bypass applies only to you. MuleSoft Vibes asks before it changes protected files, edits anything outside the open workspace, or runs a risky shell command. See xref:vibes-review-changes.adoc[].
 
 [[vibes-token-consumption-monitoring]]
 === Monitor Token Consumption in MuleSoft Vibes

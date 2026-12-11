@@ -1,6 +1,6 @@
 = Upgrading Mule Apps with MuleSoft Vibes
 
-Upgrading Mule apps with MuleSoft Vibes moves a Mule 4.3 or later application to a later Mule runtime and from Java 8 or 11 to Java 17. Vibes reads runtime and connector versions from the Anypoint CLI, then shows a plan with the connector table, POM changes, and known risks. You approve the plan before Vibes edits the project. Vibes builds the application and fixes build failures until the build succeeds.
+Upgrading Mule apps with MuleSoft Vibes moves a Mule 4.3 or later application to a later Mule runtime and from Java 8 or 11 to Java 17. MuleSoft Vibes reads runtime and connector versions from the Anypoint CLI, then shows a plan with the connector table, POM changes, and known risks. You approve the plan before MuleSoft Vibes edits the project. MuleSoft Vibes builds the application and fixes build failures until the build succeeds.
 
 The `upgrade-mule-app` skill runs this workflow. For the full skills catalog, see xref:vibes-skills.adoc#mulesoft-skill-catalog[].
 
@@ -22,18 +22,18 @@ Java upgrades in this skill move applications from Java 8 or Java 11 to Java 17.
 == Upgrade the Application
 
 . Open the Mule application in Anypoint Code Builder.
-. In MuleSoft Vibes, ask to upgrade the app to a later Mule runtime. To upgrade Java as well, include Java 17 in the request. Vibes loads the `upgrade-mule-app` skill.
-. Vibes checks the current versions and builds the project so it has a working baseline.
-. Vibes queries the Anypoint CLI runtime catalog for the target Mule runtime. For each connector, Vibes uses the Anypoint CLI to select the highest connector version that supports that runtime. Connector versions come from the catalog.
-. Vibes compares each connector API with the flows that use it, and checks Java code, DataWeave, and MUnit tests for changes that can fail on the new runtime.
-. Read the plan. It lists the connector versions, the POM changes, and the known risks. Vibes edits the project after you approve the plan. See xref:vibes-review-changes.adoc#approve-a-plan[].
-. After you approve, Vibes applies the changes with its upgrade scripts and checks that Maven resolves the new versions.
-. Vibes builds the application. If the build fails, then Vibes applies a fix for that failure and builds again until the build succeeds.
+. In MuleSoft Vibes, ask to upgrade the app to a later Mule runtime. To upgrade Java as well, include Java 17 in the request. MuleSoft Vibes loads the `upgrade-mule-app` skill.
+. MuleSoft Vibes checks the current versions and builds the project so it has a working baseline.
+. MuleSoft Vibes queries the Anypoint CLI runtime catalog for the target Mule runtime. For each connector, MuleSoft Vibes uses the Anypoint CLI to select the highest connector version that supports that runtime. Connector versions come from the catalog.
+. MuleSoft Vibes compares each connector API with the flows that use it, and checks Java code, DataWeave, and MUnit tests for changes that can fail on the new runtime.
+. Read the plan. It lists the connector versions, the POM changes, and the known risks. MuleSoft Vibes edits the project after you approve the plan. See xref:vibes-review-changes.adoc#plan-the-change[].
+. After you approve, MuleSoft Vibes applies the changes with its upgrade scripts and checks that Maven resolves the new versions.
+. MuleSoft Vibes builds the application. If the build fails, then MuleSoft Vibes applies a fix for that failure and builds again until the build succeeds.
 
 [[parent-pom]]
 == Upgrade Projects That Use a Parent POM
 
-If the project has a parent POM, then Vibes asks whether to update that parent or to make a local copy before it changes the POM. A parent POM change can affect other applications that inherit from it.
+If the project has a parent POM, then MuleSoft Vibes asks whether to update that parent or to make a local copy before it changes the POM. A parent POM change can affect other applications that inherit from it.
 
 == See Also
 
