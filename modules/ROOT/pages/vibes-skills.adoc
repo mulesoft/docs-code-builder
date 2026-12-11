@@ -74,7 +74,7 @@ The default MuleSoft skills set includes:
 | Build, edit, validate, publish, and deploy an Agent Broker project for Agent Network 2.0.
 
 | `build-mule-integration`
-| Create, update, or fix a Mule flow, subflow, or component. This skill runs a validation script at startup to check whether `anypoint-cli-dx-mule-plugin` is installed.
+| Create, update, or fix a Mule flow, subflow, or component. This skill uses the Anypoint CLI to read current connector metadata, generates the project with pinned connector versions, and requires a successful Maven package before the task is complete. It also runs a validation script at startup to check whether `anypoint-cli-dx-mule-plugin` is installed. See xref:vibes-create-integrations.adoc[].
 
 | `create-mule-run-config`
 | Create a new Anypoint Code Builder run configuration.
@@ -122,7 +122,7 @@ The default MuleSoft skills set includes:
 | Edit an existing Anypoint Code Builder run configuration.
 
 | `upgrade-mule-app`
-| Upgrade a Mule application to a later Mule runtime version and Java version.
+| Upgrade a Mule application to a later Mule runtime version and Java version. MuleSoft Vibes reads versions from the Anypoint CLI, shows a plan, and edits the project after you approve the plan. See xref:vibes-upgrade-mule-app.adoc[].
 |===
 
 [NOTE]
@@ -149,6 +149,8 @@ For configuring MCP servers in Anypoint Code Builder, see xref:vibes-mcp-server.
 == See Also
 
 * xref:mulesoft-vibes.adoc[]
+* xref:vibes-upgrade-mule-app.adoc[]
+* xref:vibes-review-changes.adoc[]
 * xref:vibes-get-started.adoc[]
 * xref:vibes-share-rules-skills-github.adoc[]
 * xref:vibes-mcp-server.adoc[]

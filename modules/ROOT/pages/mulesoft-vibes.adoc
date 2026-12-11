@@ -1,9 +1,7 @@
 = MuleSoft Vibes Overview
 :page-aliases: api-ai-design-spec.adoc, learn-about-mulesoft-vibes.adoc
 
-MuleSoft Vibes is a purpose-built assistant for the development lifecycle, available directly in Anypoint Code Builder.
-
-MuleSoft Vibes enables you to build, deploy, and manage your projects using natural language messages.
+MuleSoft Vibes plans, builds, and updates integrations and APIs in Anypoint Code Builder from natural language messages. Model calls go through the Salesforce LLM Gateway and the Einstein Trust Layer, inside the Salesforce Shared Trust Boundary.
 
 MuleSoft Vibes integrates with the xref:mulesoft-mcp-server::index.adoc[MuleSoft MCP Server], which provides a set of agentic tools that connect MuleSoft Vibes directly to your MuleSoft environment. Through this integration, MuleSoft Vibes can perform actions and retrieve data on your behalf, enabling capabilities such as:
 
@@ -28,9 +26,9 @@ NOTE: The MuleSoft Vibes assistant in Anypoint Code Builder is available on US, 
 [[capabilities]]
 == Capabilities in Your Workspace
 
-MuleSoft Vibes helps you describe outcomes in plain language so the assistant can plan changes, generate artifacts, and run permitted actions against your connected MuleSoft environment. Generated work stays in your project and is subject to the same governance as code you write manually.
+MuleSoft Vibes helps you describe outcomes in plain language so it can plan changes, generate artifacts, and run permitted actions against your connected MuleSoft environment. Generated work stays in your project and is subject to the same governance as code you write manually.
 
-Models run within the Salesforce Shared Trust Boundary, and the assistant inherits the permissions of the user signed in to Anypoint Code Builder. For supported regions, prerequisites, and a full capability list, see <<Before You Begin>>.
+Models run within the Salesforce Shared Trust Boundary, and MuleSoft Vibes inherits the permissions of the user signed in to Anypoint Code Builder. For supported regions, prerequisites, and a full capability list, see <<before-you-begin-vibes>>.
 
 [[mcp-integration]]
 == MCP Servers and Agentic Tools
@@ -57,21 +55,13 @@ When you submit a prompt, MuleSoft Vibes processes it using one of the MuleSoft 
 
 Depending on your configuration, MuleSoft Vibes can:
 
-* Request approval before writing to your files
-* Write automatically if *Auto-approve* is enabled in settings
+* Request approval before writing to your files.
+* Write automatically if *Auto-approve* is enabled in settings.
 
 [[plan-and-act-modes]]
-=== Plan and Act Modes
+=== Plan and Review Changes
 
-MuleSoft Vibes operates in two modes:
-
-* *Plan Mode*
-MuleSoft Vibes analyzes your message and produces a step-by-step plan describing how it will accomplish the task. No actions are executed automatically in this mode.
-
-* *Act Mode*
-MuleSoft Vibes attempts to perform the actions outlined in the plan by using the MuleSoft DX MCP Server tools to modify files, create resources, or execute changes to your project.
-
-You can switch between modes depending on whether you prefer to review the plan before execution or allow MuleSoft Vibes to act directly.
+To get a proposal before MuleSoft Vibes edits the project, turn on *Plan* in the message box, and then accept or undo each file change. See xref:vibes-review-changes.adoc[].
 
 [[vibes-descriptive-ui]]
 === Modernize Flows with Descriptive UI
@@ -113,7 +103,7 @@ For more information about how MuleSoft AI generation pipelines work, see the ht
 == Provide MuleSoft Vibes with Context
 
 You can improve the accuracy of MuleSoft Vibes output by providing additional context files or inputs.
-Examples include requirement files (`requirements.txt`), configuration folders, logs, URLs, or terminal output.
+Examples include requirement files (`requirements.txt`), configuration folders, logs, URLs, terminal output, selected code in the editor, or problems from the editor.
 
 To add context:
 
@@ -121,7 +111,7 @@ To add context:
 . Select files or folders to attach, paste the input or output from terminal, or paste a URL.
 . Confirm to add the context to your current task.
 
-You can also add context directly from the message input box by typing `@`, which opens the same context selector.
+The message box prompts you to @mention files and run `/commands`. Type `@` to mention a file.
 
 These inputs are used as contextual references during generation.
 
@@ -152,6 +142,16 @@ The available options include:
 * *Use the browser*: Allow MuleSoft Vibes to launch and interact with websites in a browser.
 * *Default skills*: Enable or disable preloaded skills individually.
 
+[[choose-vibes-model]]
+=== Choose a Model
+
+In the message box, open the model menu. *Sonnet 4.6* is one of the choices. If a conversation reaches the Claude usage limit, then MuleSoft Vibes continues on GPT-5 and shows when the limit resets. MuleSoft Government Cloud orgs use GPT-5.1.
+
+[[vibes-autonomy]]
+=== Choose MuleSoft Vibes Autonomy
+
+Choose approval for each action, auto-run for routine work, or bypass for tasks you trust. Bypass applies only to you. MuleSoft Vibes asks before it changes protected files, edits anything outside the open workspace, or runs a risky shell command. See xref:vibes-review-changes.adoc[].
+
 [[vibes-token-consumption-monitoring]]
 === Monitor Token Consumption in MuleSoft Vibes
 
@@ -177,7 +177,9 @@ Anypoint Code Builder uses xref:mcp-connector::index.adoc[MCP Connector] to main
 To use MuleSoft Vibes, make sure that you meet these prerequisites:
 
 * xref:start-acb.adoc[Set up and access Anypoint Code Builder].
-* Make sure you have the xref:start-configure-permissions.adoc#permissions[required Anypoint Code Builder permissions].
+* Use Visual Studio Code 1.101.0 or later.
+* Make sure that you have the xref:start-configure-permissions.adoc#permissions[required Anypoint Code Builder permissions].
+* Complete the MuleSoft Vibes setup check for your Anypoint login, the Anypoint CLI, the Anypoint Extension Pack, and your permissions.
 * Install Node.js 20 LTS or later.
 * Install the latest version of `jq`.
 * On Windows, install *Git Bash* to use skills that run prepackaged shell-based steps.
@@ -201,6 +203,8 @@ To use the full context window, disable data masking in your Einstein setup. For
 == See Also
 
 * xref:vibes-get-started.adoc[]
+* xref:vibes-review-changes.adoc[]
+* xref:vibes-upgrade-mule-app.adoc[]
 * xref:vibes-skills.adoc[]
 * xref:vibes-share-rules-skills-github.adoc[]
 * xref:troubleshoot-generative-ai.adoc[]
