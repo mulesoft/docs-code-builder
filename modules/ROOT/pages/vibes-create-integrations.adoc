@@ -65,6 +65,8 @@ To generate an integration with AI, click *Use Mulesoft Vibes* in the *Build an 
 
 Before you create an integration, define what you want to achieve with the integration, for example, optimizing a business process. In the Mulesoft Vibes panel, describe what you need using natural language. The clearer and more specific your message, the more accurate the generated integration.
 
+When the request is to create or update a flow, MuleSoft Vibes uses the `build-mule-integration` skill. That skill uses the Anypoint CLI to read current connector metadata, generates the project with pinned connector versions, and finishes only after Maven package succeeds. See xref:vibes-skills.adoc#mulesoft-skill-catalog[]. After MuleSoft Vibes edits files, accept or undo the changes. See xref:vibes-review-changes.adoc[].
+
 Best practices for messages:
 
 * Be clear and precise.  
@@ -108,4 +110,6 @@ Select the component in the canvas to determine where the error is. Anypoint Cod
 
 * xref:int-ai-gen-flow-examples.adoc[]
 * xref:int-ai-developing-integrations.adoc[]
+* xref:vibes-review-changes.adoc[]
+* xref:vibes-upgrade-mule-app.adoc[]
 * xref:acb-reference.adoc[]

@@ -1,6 +1,6 @@
 = Developing Integrations Using MuleSoft Vibes
 
-MuleSoft Vibes is a purpose-built assistant for the development lifecycle, available with Anypoint Code Builder. Use it to develop, manage, or maintain your applications. MuleSoft Vibes integrates with the xref:mulesoft-mcp-server::index.adoc[MuleSoft MCP Server] and supports many capabilities, such as:
+MuleSoft Vibes plans, builds, and updates Mule applications in Anypoint Code Builder. Describe the integration in a natural language message. To get a proposal first, turn on *Plan*, and then accept or undo each file change. See xref:vibes-review-changes.adoc[]. MuleSoft Vibes integrates with the xref:mulesoft-mcp-server::index.adoc[MuleSoft MCP Server] and supports many capabilities, such as:
 
 * Developing API specifications  
 * Creating and configuring applications  
@@ -26,7 +26,8 @@ NOTE: The MuleSoft Vibes assistant in Anypoint Code Builder is available on US, 
 
 Before you start creating your API spec, make sure you meet the following prerequisites:
 
-* xref:start-acb.adoc[Set up and access Anypoint Code Builder].  
+* xref:start-acb.adoc[Set up and access Anypoint Code Builder].
+* Use Visual Studio Code 1.101.0 or later.
 * Make sure you have the xref:start-configure-permissions.adoc#permissions[required Anypoint Code Builder permissions].  
 * Ensure you have the following permissions to use MuleSoft Vibes:  
 ** *Mule Developer Generative AI User*  
@@ -42,10 +43,10 @@ NOTE: MuleSoft Vibes always uses the permissions of the Anypoint Platform user w
 
 MuleSoft Vibes provides a single panel where you can develop integrations and API specifications. Unlike earlier versions of generative features, it does not insert output through a separate panel. Instead, it writes directly into your project files when you grant edit permissions.  
 
-Depending on your settings, MuleSoft Vibes can:  
+Depending on your settings, MuleSoft Vibes can:
 
 * Request approval before writing to your files.
-* Write automatically if *Auto-approve* is enabled in the MuleSoft Vibes settings.  
+* Write automatically if *Auto-approve* is enabled in the MuleSoft Vibes settings.
 
 For details on configuring permissions and server connections, see xref:troubleshoot-generative-ai.adoc[].
 
@@ -80,6 +81,8 @@ This feature uses AI models that can produce inaccurate or harmful responses. Re
 
 == See Also
 
-* xref:troubleshooting.adoc[]  
-* xref:api-ai-create-spec.adoc[]  
+* xref:troubleshooting.adoc[]
+* xref:vibes-review-changes.adoc[]
+* xref:vibes-upgrade-mule-app.adoc[]
+* xref:api-ai-create-spec.adoc[]
 * xref:int-manage-custom-metadata.adoc#custom-metadata-vibes[Custom metadata in MuleSoft Vibes]
