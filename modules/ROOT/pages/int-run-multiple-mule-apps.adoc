@@ -9,12 +9,16 @@ All projects in a multi-project configuration run in the same local Mule runtime
 
 To create run configurations for multiple projects using MuleSoft Vibes, see xref:vibes-run-multiple-integration-projects-locally.adoc[].
 
+When the projects include a domain project, add the domain to `mule.projects` with the applications that depend on it. Anypoint Code Builder starts the domain before those applications. If an application depends on a domain that isn't in the configuration, Anypoint Code Builder reports that the domain isn't included. See xref:int-domain-projects.adoc#run-domain-and-apps[].
+
 == Before You Begin
 
 * xref:start-workspaces.adoc[Create a multi-root workspace] that contains all the Mule projects you want to run concurrently.
 * Open the configuration XML files for each project to verify there are no port conflicts between the projects.
 +
 For example, if two projects both use port `8081` for an HTTP Listener, change one project to use a different port such as `8082`.
++
+Applications linked to a domain project can share one HTTP listener defined on the domain. See xref:int-domain-projects.adoc[].
 
 [[create-run-config]]
 == Create a Run Configuration for Multiple Projects
@@ -108,3 +112,4 @@ The updated configuration is immediately available in the *Run and Debug* panel.
 * xref:start-workspaces.adoc[]
 * xref:int-debug-mule-apps.adoc[]
 * xref:int-create-integrations.adoc[]
+* xref:int-domain-projects.adoc[]
