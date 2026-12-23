@@ -7,7 +7,9 @@ For details about how Mule runtime uses domain projects, see xref:mule-runtime::
 == Before You Begin
 
 * xref:start-acb.adoc[Set up and access Anypoint Code Builder].
-* Create a workspace when the domain project and its applications are open together. See xref:start-workspaces.adoc[].
+* Use Anypoint Extension Pack 1.30 or later.
+* Use a Mule 4 runtime that supports domain projects.
+* Open the domain project and its applications in the same workspace. See xref:start-workspaces.adoc[].
 
 [[create-domain-project]]
 == Create a Domain Project
@@ -20,9 +22,9 @@ Create a domain project if several Mule applications use the same connectors and
 To add the project to a new or existing workspace, see xref:start-workspaces.adoc#create-project-workspace[Create a Project in a Workspace].
 . Click *Create Project*.
 
-Anypoint Code Builder creates `src/main/mule/mule-domain-config.xml`. Open that file to open *Project Properties* on *Global Elements*.
+Anypoint Code Builder creates `src/main/mule/mule-domain-config.xml`, `domain.properties`, and a POM with `mule-domain` packaging. Shared settings are property placeholders in `mule-domain-config.xml`. The values are stored in `domain.properties`. Open `mule-domain-config.xml` to open *Project Properties* on *Global Elements*.
 
-Add the shared connectors and configurations on the domain project. See xref:int-global-config-elements.adoc[].
+Shared resources include HTTP listeners, TLS contexts, database connection pools, and JMS connections, along with the other global configurations Anypoint Code Builder supports in a domain. Add the shared connectors and configurations on the domain project. See xref:int-global-config-elements.adoc[].
 
 [[link-app-in-workspace]]
 == Link an Application in the Workspace
@@ -40,9 +42,15 @@ For the other fields in this form, see xref:int-create-integrations.adoc[Creatin
 
 Anypoint Code Builder adds the application to the same multi-root workspace as the domain project.
 
+Linking adds the domain dependency to the application's POM, sets the domain reference in `mule-artifact.json`, and points the application's `config-ref` attributes at the domain's shared resources.
+
 On the application canvas, select the shared configuration from the component's *Configuration* list. In *Global Elements*, click *New Configuration*. Configurations that come from the domain are badged *Domain*.
 
-To change or remove the association later, open *Project Properties*, select *Mule Runtime & Java*, and select another domain or click *Remove Dependency*.
+From the application, click a shared resource to open that resource where it's defined in the domain project.
+
+To link an application that is already open in the workspace, ask MuleSoft Vibes. For example, _"Link this app to the domain project"_ or _"Use the shared HTTP listener from the domain"_. See <<use-vibes>>.
+
+To change or remove the association later, open *Project Properties*, select *Mule Runtime & Java*, and select another domain or click *Remove Dependency*. When you remove the dependency, Anypoint Code Builder brings the shared configurations back into the application. Remove the dependency before you deploy the application to CloudHub or Runtime Fabric. Those targets don't support domain projects.
 
 [[link-domain-jar]]
 == Link a Domain Packaged as a JAR
@@ -57,6 +65,18 @@ Link an application to a domain project that is packaged as a JAR file.
 Group ID, Artifact ID, and Version are filled from the POM in the JAR.
 . Click *Apply*.
 
+[[check-references]]
+== Check References Across Projects
+
+Anypoint Code Builder checks references between the domain project and its applications while you edit. It flags a `config-ref` that doesn't match a shared resource in the domain, a missing domain dependency in the application's POM, and a typo in a reference name.
+
+[[extract-shared-configurations]]
+== Extract Shared Configurations
+
+Anypoint Code Builder can find configurations that selected applications share, create a domain project that contains those configurations, and point each application to the domain. It then checks that each application still compiles.
+
+Ask MuleSoft Vibes to extract the shared configurations. See <<use-vibes>>.
+
 [[run-linked-app]]
 == Run a Linked Application
 
@@ -67,6 +87,15 @@ Right-click the application's configuration XML file and select *Mule* > *Run Mu
 MuleSoft: Run Mule Application
 ----
 
+[[run-domain-and-apps]]
+== Run a Domain and Its Applications
+
+To run or debug a domain project together with the applications that depend on it, include the domain and those applications in one run configuration. Anypoint Code Builder builds and starts the domain first, and then starts the applications, in a single local Mule runtime. See xref:int-run-multiple-mule-apps.adoc[].
+
+If the run configuration includes an application and leaves out the domain that the application depends on, Anypoint Code Builder reports that the application depends on a domain that isn't included.
+
+Open MuleSoft Vibes and enter a prompt that names the domain project and the applications to start with it. MuleSoft Vibes saves that set of projects in the workspace so you can start them together again, and then starts them in one local Mule runtime, with the domain starting first. For example, _"Debug the domain with customer-api and order-api"_. See xref:vibes-run-multiple-integration-projects-locally.adoc[].
+
 [[export-deploy-publish]]
 == Export, Deploy, and Publish
 
@@ -74,10 +103,26 @@ Export the application or the domain project from *Mule* > *Export Mule Project*
 
 *Deploy Mule Project on CloudHub* and *Publish Mule Project to Exchange* are unavailable on a domain project. Both commands remain available on a linked application. See xref:int-deploy-mule-apps.adoc[] and xref:int-export-mule-project.adoc#publishable[Publish a Mule Project to Exchange].
 
+Domain projects apply to Hybrid Standalone deployments. CloudHub and Runtime Fabric don't support domain projects. Anypoint Code Builder doesn't deploy a domain project to a remote or hybrid server. Deploy the domain before the applications that depend on it through your existing Maven, CI/CD, or Runtime Manager process. Anypoint Code Builder starts the domain before its applications only when you run the projects on the local Mule runtime.
+
 [[update-shared-configuration]]
 == Update a Shared Configuration
 
 A connector added to a domain project in the same workspace becomes available in the linked application. Its operations appear in *Add Component*.
+
+[[use-vibes]]
+== Use MuleSoft Vibes with Domain Projects
+
+Every domain workflow is available in the Anypoint Code Builder and in MuleSoft Vibes. MuleSoft Vibes uses the `manage-global-configurations` skill for this work. See xref:vibes-skills.adoc[].
+
+To set up MuleSoft Vibes, see xref:mulesoft-vibes.adoc[].
+
+You can ask MuleSoft Vibes to:
+
+* _"Create a domain project that shares an HTTP listener on port 8081 and an Oracle connection pool."_
+* _"Link this app to the domain project."_
+* _"Use the shared HTTP listener from the domain."_
+* _"Debug the domain with customer-api and order-api."_
 
 == See Also
 
@@ -85,5 +130,8 @@ A connector added to a domain project in the same workspace becomes available in
 * xref:int-global-config-elements.adoc[]
 * xref:int-versions.adoc[]
 * xref:int-export-mule-project.adoc[]
+* xref:int-run-multiple-mule-apps.adoc[]
+* xref:int-migrate-studio-to-acb.adoc[]
 * xref:start-workspaces.adoc#import-studio-workspace[Import an Anypoint Studio Workspace]
+* xref:mulesoft-vibes.adoc[]
 * xref:mule-runtime::shared-resources.adoc[Shared Resources]

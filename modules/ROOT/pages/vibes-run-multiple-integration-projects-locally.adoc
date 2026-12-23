@@ -6,6 +6,8 @@ When an integration depends on multiple local Mule projects, starting each proje
 
 When MuleSoft Vibes creates a multi-project configuration, it uses the default runtime arguments defined in Anypoint Code Builder settings (xref:ref-mule-settings.adoc#setting-mule-args[Mule > Runtime: Default Arguments]) to keep the configuration simple. You can override these defaults by adding `mule.runtime.args` directly to the launch configuration.
 
+When the projects include a domain project, add the domain to the run configuration with the applications that depend on it. Anypoint Code Builder starts the domain before those applications. See xref:int-domain-projects.adoc#run-domain-and-apps[].
+
 == Before You Begin
 
 * xref:start-workspaces.adoc[Work in a multi-root workspace] that contains the related Mule projects.
@@ -24,6 +26,7 @@ Example prompts:
 * `Create and run a local configuration for main-project, project-one, and project-two.`
 * `Run all projects in this workspace.`
 * `Run all my projects in debug mode.`
+* `Debug the domain with customer-api and order-api.`
 . If *Plan* is on, review the proposal before MuleSoft Vibes edits files, and then run the task. See xref:vibes-review-changes.adoc#plan-the-change[].
 . Wait for MuleSoft Vibes to create the run configuration and start the selected projects.
 . Confirm that the projects are running in the same local runtime instance.
