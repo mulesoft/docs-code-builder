@@ -1,7 +1,9 @@
 = Using Rules and Commands with MuleSoft Vibes
 :page-aliases: a4d-workflows-commands.adoc
 
-Rules and commands in MuleSoft Vibes 2.0 (extension pack 1.30 and later) control how MuleSoft Vibes generates and updates a project. A rule is a natural-language constraint that MuleSoft Vibes follows. A command is a single reusable prompt. Typing `/name` in the chat inserts that prompt into the message. Workflows from MuleSoft Vibes 1.x aren't migrated.
+Rules and commands in MuleSoft Vibes 2.0 (extension pack 1.30 and later) control how MuleSoft Vibes generates and updates a project. A rule is a natural-language constraint that MuleSoft Vibes follows. A command is a reusable prompt. Typing `/name` in the chat injects that prompt inline into the message. Workflows from MuleSoft Vibes 1.x aren't migrated.
+
+In the MuleSoft Vibes panel, the *Toolkit* tab lists *MCP Servers*, *Skills*, *Rules*, and *Commands*.
 
 Use rules to enforce organizational conventions, ensure consistent error handling, and maintain coding standards across your workspace.
 
@@ -45,15 +47,15 @@ If the API title or baseUri doesn't follow the pattern, return a warning and sug
 [[add-commands]]
 == Add a Command
 
-A command is one reusable prompt. Type `/` followed by the command name in the chat. MuleSoft Vibes inserts the command body into the message.
+A command is one reusable prompt. Type `/` followed by the command name in the chat. MuleSoft Vibes injects the command inline into the message.
 
 . In the MuleSoft Vibes panel, open the *Toolkit* tab and select *Commands*.
-. Click *+ Add Command*.
+. Open *Add Command*.
 . Fill in the form:
 * *Name*.
 * *Description*: a one-line summary shown in the command menu.
 * *Scope*: *Project* or *Global*.
-* *Content*: the command instructions, written as Markdown.
+* *Content*: the command instructions the agent runs, written as Markdown.
 . Click *Add Command*.
 
 The *Commands* list groups commands under *Project* and *Global*. Each command has an on/off toggle and a menu. The toggle applies only to you and isn't stored in the repository.
