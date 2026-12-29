@@ -146,10 +146,11 @@ If a shared skill isn't available in the workspace, you must verify:
 [[migrate-from-a4drules]]
 == Migrate Rules and Skills
 
-MuleSoft Vibes 2.0 (extension pack 1.30.0 and later) doesn't read `.a4drules`, and it doesn't migrate those files for you. Workflows from MuleSoft Vibes 1.x aren't migrated.
+MuleSoft Vibes 2.0 (extension pack 1.30.0 and later) doesn't read `.a4drules`, and it doesn't migrate those files for you. Workflows from MuleSoft Vibes 1.x aren't carried over. MuleSoft Vibes 2.0 doesn't support workflows, and it doesn't read `.afv/workflows/`.
 
 . Move the rule files from `.a4drules/` to `.afv/rules/`.
 . Move each skill directory from `.a4drules/skills/` to `.afv/skills/`.
+. To keep a 1.x workflow, recreate it as a command in `.afv/commands/<name>.md`. Put `name` and `description` in the front matter, and write the prompt as the body. See xref:vibes-workflows-commands.adoc#add-commands[Add a Command].
 . Reload the Anypoint Code Builder window.
 
 MuleSoft Vibes loads the rules and skills from the first folder in the workspace.
