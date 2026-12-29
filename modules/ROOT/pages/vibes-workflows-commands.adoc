@@ -1,40 +1,26 @@
-= Workflows and Rules
+= Using Rules and Commands with MuleSoft Vibes
 :page-aliases: a4d-workflows-commands.adoc
 
-
-Use workflows and rules to customize how MuleSoft Vibes operates within your project.
-
-Rules define natural-language constraints that MuleSoft Vibes follows when generating content.
+Rules and commands in MuleSoft Vibes 2.0 (extension pack 1.30 and later) control how MuleSoft Vibes generates and updates a project. A rule is a natural-language constraint that MuleSoft Vibes follows. A command is a single reusable prompt that you run by typing `/name` in the chat. Workflows from MuleSoft Vibes 1.x aren't migrated.
 
 Use rules to enforce organizational conventions, ensure consistent error handling, and maintain coding standards across your workspace.
 
 You can define rules at two levels:
 
-* *Global* – Applies to all messages sent to MuleSoft Vibes.
+* *Global*: Applies to all messages sent to MuleSoft Vibes.
 
-* *Workspace* – Applies only to the active workspace. A workspace rule is a Markdown file in `.afv/rules/` in the first folder of the workspace. You can commit that file so the team shares the same standard.
+* *Workspace*: Applies only to the active workspace. A workspace rule is a Markdown file in `.afv/rules/` in the first folder of the workspace. You can commit that file so the team shares the same standard.
 
-Workflows create predefined multi-step tasks that MuleSoft Vibes executes automatically.
-
-Workflows let you streamline repeated development steps and can be triggered using slash commands (for example, `/workflow-name`) in the MuleSoft Vibes panel.
-
-MuleSoft Vibes reads workspace rules and skills only from the first folder in a multi-root workspace. To share one rules folder across projects, list that folder first in the `.code-workspace` file, or copy `.afv/rules/` and `.afv/skills/` into the first project. See xref:vibes-share-rules-skills-github.adoc[].
+MuleSoft Vibes reads project rules and skills only from the first folder in a multi-root workspace. To share one rules folder across projects, list that folder first in the `.code-workspace` file, or copy `.afv/rules/` and `.afv/skills/` into the first project. See xref:vibes-share-rules-skills-github.adoc[].
 
 [[add-workflows-or-rules]]
-== Add Workflows or Rules
+== Add a Rule
 
-. Open MuleSoft Vibes in the sidebar.
-. Select *Settings*.
-. In the *Rules and Workflows* section, add a rule or a workflow.
-. Select *Add Rule* or *Add Workflow*.
-. Provide the required information:
-* For rules, enter the natural-language instruction to follow.
-* For workflows, enter a name, an optional description, and the steps the workflow must run.
-. Select *Save*.
+. In the MuleSoft Vibes panel, open the *Toolkit* tab and select *Rules*.
+. Add the rule, or create the Markdown file yourself in `.afv/rules/`.
+. Commit the file if the team must share it, and then reload the Anypoint Code Builder window.
 
-You can edit or delete existing rules and workflows from the same section.
-
-You can also add a workspace rule as a Markdown file in `.afv/rules/`. Commit the file if the team should share it, and then reload the Anypoint Code Builder window. Turning a rule on or off in the toolkit applies only to you. That switch isn't stored in the repository. To move existing rule files from `.a4drules/` to `.afv/rules/`, see xref:vibes-share-rules-skills-github.adoc#migrate-from-a4drules[].
+Turning a rule on or off applies only to you. That switch isn't stored in the repository. To move existing rule files from `.a4drules/` to `.afv/rules/`, see xref:vibes-share-rules-skills-github.adoc#migrate-from-a4drules[].
 
 [[rule-examples]]
 === Rule Examples
@@ -47,7 +33,7 @@ You can use rules to guide how MuleSoft Vibes generates or validates content. Fo
 
 * *Security rule*: Ask MuleSoft Vibes to flag endpoints that expose sensitive data without authentication.
 
-Example rule text to enter in *Add Rule*, or to save as a file in `.afv/rules/`:
+Example rule text for a file in `.afv/rules/`:
 
 [source,text]
 ----
@@ -56,36 +42,44 @@ When generating RAML files, enforce this naming pattern:
 If the API title or baseUri doesn't follow the pattern, return a warning and suggest a corrected value.
 ----
 
-==== Workflow Examples
-
-Workflows define a sequence of steps that MuleSoft Vibes executes to complete a task. For example:
-
-* *API design validation workflow*: Validate an API specification, check naming conventions, verify security requirements, and generate a summary of issues.
-
-* *API creation workflow*: Generate an API specification, apply validation rules, suggest improvements, and save the final version to the workspace.
-
-* *Troubleshooting workflow*: Analyze an error, identify the root cause, propose a fix, and update the configuration if needed.
-
-Example workflow definition to enter in *Add Workflow*:
-
-[source,text]
-----
-Name: api-design-review
-Description: Run governance checks before publishing a RAML spec.
-Steps:
-1. Validate RAML syntax and required metadata.
-2. Check naming conventions from workspace rules.
-3. Check for unsecured endpoints that expose sensitive fields.
-4. Summarize findings with required fixes and suggested improvements.
-----
-
 [[add-commands]]
-== Add Commands
+== Add a Command
 
-Commands provide quick shortcuts for interacting with MuleSoft Vibes.  
-You can invoke any command by typing `/` in the message input box.
+A command is one reusable prompt. Run it by typing `/` followed by the command name in the chat.
 
-MuleSoft Vibes includes several built-in commands.
+. In the MuleSoft Vibes panel, open the *Toolkit* tab and select *Commands*.
+. Click *+ Add Command*.
+. Fill in the form:
+* *Name*.
+* *Description*: a one-line summary shown in the command menu.
+* *Scope*: *Project* or *Global*.
+* *Content*: the command instructions, written as Markdown.
+. Click *Add Command*.
+
+The *Commands* list groups commands under *Project* and *Global*. Each command has an on/off toggle and a menu. The toggle applies only to you and isn't stored in the repository.
+
+[[command-locations]]
+=== Command Storage Location
+
+* *Project*: `.afv/commands/<name>.md` in the project. Commit this file to Git to share the command with the team.
+* *Global*: `<globalStorage>/v4/commands/Commands/<name>.md` in the extension's VS Code global storage. The file stays on the local machine and isn't part of the repository.
+
+If the same command name exists in both scopes, the project command is used.
+
+You can create the Markdown file yourself. Put `name` and `description` in the front matter, and write the prompt as the body:
+
+[source,markdown]
+----
+---
+name: api-design-review
+description: Check a RAML spec before you publish it.
+---
+Validate the RAML syntax and required metadata, and summarize the required fixes.
+----
+
+=== Built-in Commands
+
+MuleSoft Vibes includes several built-in commands. Invoke any command by typing `/` in the message box.
 
 [cols="1,3",options="header"]
 |===
@@ -101,16 +95,6 @@ MuleSoft Vibes includes several built-in commands.
 | Report a malfunctioning output by creating a GitHub issue with the MuleSoft Vibes format.
 |===
 
-Workflows that you define also appear as commands under *Workflow Commands*.
-You can trigger them the same way by typing `/` followed by the workflow name.
-
-Example command usage:
-+
-[source,command]
-----
-/api-design-review
-----
-
 [[agents-md-rule]]
 == Use an AGENTS.md File as a Rule
 
@@ -122,7 +106,7 @@ MuleSoft Vibes also applies a built-in MuleSoft development rule. The rule alway
 
 == Enforce Organizational Conventions with Rulesets
 
-Define and apply organizational conventions with rulesets across your development workflows using natural language.
+Define and apply organizational conventions with rulesets across your projects using natural language.
 
 By creating rules at the global or workspace level, you can standardize how MuleSoft Vibes generates APIs, integrations, and related assets.
 
@@ -132,8 +116,8 @@ Rulesets help you:
 * Apply consistent validation and security requirements
 * Reduce manual review by guiding generation upfront
 
-Because rules are written in natural language, you can describe expectations without needing formal configuration or code.
+Because rules are written in natural language, you can describe expectations without formal configuration or code.
 
-MuleSoft Vibes applies these rules automatically when processing messages and executing workflows.
+MuleSoft Vibes applies these rules automatically when processing messages.
 
 To share workspace rules and skills from GitHub, see xref:vibes-share-rules-skills-github.adoc[].

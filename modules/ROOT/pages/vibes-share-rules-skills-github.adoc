@@ -2,7 +2,7 @@
 
 Use a GitHub repository to centralize the workspace rules and skills that your team applies in MuleSoft Vibes. When you clone the repository into Anypoint Code Builder and open it as your workspace, MuleSoft Vibes loads those files as workspace rules and workspace skills. Rules and skills such as error handling are ready to use, so each developer doesn't define them again in every project.
 
-To create rules and workflows in the MuleSoft Vibes panel, see xref:vibes-workflows-commands.adoc[]. For information about how skills work, see xref:vibes-skills.adoc[].
+To create rules and commands in the MuleSoft Vibes panel, see xref:vibes-workflows-commands.adoc[]. For information about how skills work, see xref:vibes-skills.adoc[].
 
 [[before-you-begin]]
 == Before You Begin
@@ -76,7 +76,7 @@ The repository structure looks like this example:
 For information about publishing and syncing project files, see xref:start-scm.adoc[].
 
 [NOTE]
-To create rules and workflows in the MuleSoft Vibes panel instead of writing the files yourself, see xref:vibes-workflows-commands.adoc#add-workflows-or-rules[Add Workflows or Rules] and xref:vibes-skills.adoc#set-up-skills-in-your-project[Set Up Skills in Your Project]. Commit the files in `.afv/` to the repository.
+To create rules and commands in the MuleSoft Vibes panel instead of writing the files yourself, see xref:vibes-workflows-commands.adoc#add-workflows-or-rules[Add a Rule] and xref:vibes-skills.adoc#set-up-skills-in-your-project[Set Up Skills in Your Project]. Commit the files in `.afv/` to the repository.
 
 [[clone-into-acb]]
 == Clone the Repository into Anypoint Code Builder
@@ -111,10 +111,9 @@ If your team's rules and skills are in a dedicated repository and your applicati
 To confirm that MuleSoft Vibes loaded the files from the repository:
 
 . Open MuleSoft Vibes.
-. In the MuleSoft Vibes panel, click the *Rules/Workflows* icon.
-. Select *Workspace Rules*.
+. In the MuleSoft Vibes panel, open the *Toolkit* tab and select *Rules*.
 +
-The Markdown rules from `.afv/rules/` are listed and active. You must not add them again in *Settings*.
+The Markdown rules from `.afv/rules/` are listed and active. You must not add them again.
 . Check that each skill in `.afv/skills/` is available as a workspace skill.
 
 MuleSoft Vibes applies the workspace rules to every message that you send in that workspace, and loads a skill when your message matches the skill description.
@@ -147,7 +146,7 @@ If a shared skill isn't available in the workspace, you must verify:
 [[migrate-from-a4drules]]
 == Migrate Rules and Skills
 
-MuleSoft Vibes 2.0 doesn't read `.a4drules`, and it doesn't migrate those files for you.
+MuleSoft Vibes 2.0 (extension pack 1.30.0 and later) doesn't read `.a4drules`, and it doesn't migrate those files for you. Workflows from MuleSoft Vibes 1.x aren't migrated.
 
 . Move the rule files from `.a4drules/` to `.afv/rules/`.
 . Move each skill directory from `.a4drules/skills/` to `.afv/skills/`.
