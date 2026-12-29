@@ -15,29 +15,33 @@ To create rules and workflows in the MuleSoft Vibes panel, see xref:vibes-workfl
 [[rule-and-skill-locations]]
 == Rule and Skill Locations in Your Repository
 
-MuleSoft Vibes reads workspace rules and skills from the `.a4drules` directory at the root of the folder that you open in Anypoint Code Builder.
+MuleSoft Vibes reads workspace rules and skills from the first folder in the workspace. Project rules are Markdown files in `.afv/rules/`. Skills are directories in `.afv/skills/`.
 
 [%header,cols="30a,70a"]
 |===
 | Asset | Repository Location
 
 | Workspace rules
-| Markdown (`.md`) files directly in `.a4drules/`. Each file is a natural-language rule that MuleSoft Vibes follows in that workspace. Prefix the file names with numbers, such as `01-error-handling.md`, to control the order in which MuleSoft Vibes applies the rules.
+| Markdown (`.md`) files directly in `.afv/rules/` in the first folder of the workspace. Each file is a natural-language rule that MuleSoft Vibes follows in that workspace. Prefix the file names with numbers, such as `01-error-handling.md`, to control the order in which MuleSoft Vibes applies the rules.
 
 | Workspace skills
-| One directory per skill in `.a4drules/skills/`. The directory name matches the skill name and contains a `SKILL.md` file with the instructions. Supporting material goes in subfolders such as `references/`, `assets/`, or `scripts/`. See xref:vibes-skills.adoc#set-up-skills-in-your-project[Set Up Skills in Your Project].
+| One directory per skill in `.afv/skills/` in the first folder of the workspace. The directory name matches the skill name and contains a `SKILL.md` file with the instructions. Supporting material goes in subfolders such as `references/`, `assets/`, or `scripts/`. See xref:vibes-skills.adoc#set-up-skills-in-your-project[Set Up Skills in Your Project].
 |===
 
+Commit `.afv/rules/` and `.afv/skills/` with the project. Turning a rule or skill on or off in the toolkit applies only to you. Those switches aren't stored in the repository.
+
 Global rules and global skills stay on the local machine and aren't part of the repository. Share only workspace rules and skills in GitHub.
+
+In a multi-root workspace, MuleSoft Vibes doesn't scan folders after the first one. To use a shared rules repository with your application repositories, list the shared folder first in the `.code-workspace` file, with `.afv/rules/` and `.afv/skills/` inside it. Or copy those two folders into the first project.
 
 [[store-in-github]]
 == Store Rules and Skills in a GitHub Repository
 
-Keep `.a4drules` at the repository root. Use a dedicated repository for your team's rules and skills, or add the directory to an existing API or integration project repository.
+Keep `.afv/rules/` and `.afv/skills/` at the repository root. Use a dedicated repository for your team's rules and skills, or add the directories to an existing API or integration project repository.
 
 . Open the GitHub repository for your team's MuleSoft Vibes configuration, or create one.
-. At the root of the repository, create a `.a4drules` directory.
-. Add each workspace rule as a Markdown file in `.a4drules/`.
+. At the root of the repository, create an `.afv/rules/` directory.
+. Add each workspace rule as a Markdown file in `.afv/rules/`.
 +
 This rule centralizes error-handling guidance for the whole team:
 +
@@ -53,30 +57,31 @@ When you generate or update Mule flows and API specifications:
 - Use On Error Continue only when the flow can recover and continue.
 - Log the error type and a correlation ID.
 ----
-. Add each workspace skill in `.a4drules/skills/<skill-name>/SKILL.md`.
+. Add each workspace skill in `.afv/skills/<skill-name>/SKILL.md`.
 +
 The repository structure looks like this example:
 +
 [source,text]
 ----
-.a4drules/
-├── 01-error-handling.md
-├── 02-naming-conventions.md
+.afv/
+├── rules/
+│   ├── 01-error-handling.md
+│   └── 02-naming-conventions.md
 └── skills/
     └── error-handling/
         └── SKILL.md
 ----
-. Commit `.a4drules` and push the changes to GitHub.
+. Commit `.afv` and push the changes to GitHub.
 +
 For information about publishing and syncing project files, see xref:start-scm.adoc[].
 
-[NOTE] 
-To create rules and skills in the MuleSoft Vibes panel instead of writing the files yourself, see xref:vibes-workflows-commands.adoc#add-workflows-or-rules[Add Workflows or Rules] and xref:vibes-skills.adoc#set-up-skills-in-your-project[Set Up Skills in Your Project]. Anypoint Code Builder saves the files in `.a4drules`, and you commit them to the repository.
+[NOTE]
+To create rules and workflows in the MuleSoft Vibes panel instead of writing the files yourself, see xref:vibes-workflows-commands.adoc#add-workflows-or-rules[Add Workflows or Rules] and xref:vibes-skills.adoc#set-up-skills-in-your-project[Set Up Skills in Your Project]. Commit the files in `.afv/` to the repository.
 
 [[clone-into-acb]]
 == Clone the Repository into Anypoint Code Builder
 
-MuleSoft Vibes loads `.a4drules` only from the root of the folder that you open, so open the cloned repository as your workspace.
+MuleSoft Vibes loads `.afv/rules/` and `.afv/skills/` only from the first folder in the workspace. Open the cloned repository as that folder, or list it first in the `.code-workspace` file.
 
 include::partial$acb-reusable-steps.adoc[tags="open-command-palette"]
 . Write this command:
@@ -95,10 +100,10 @@ https://github.com/_owner_/_yourrepo_.git
 Replace the URL in the example with the URL to your repository.
 . Navigate to a directory for your new repo, and click *Select as repo Destination*.
 . If prompted with the request *Would you like to open the cloned repository?*, click *Open*.
-. In the *Explorer*, check that `.a4drules` is at the root of the open folder.
+. In the *Explorer*, check that `.afv/rules/` and `.afv/skills/` are at the root of the first folder in the workspace.
 
 [IMPORTANT]
-If your team's rules and skills are in a dedicated repository and your application code is in a different repository, then copy `.a4drules` into the root of the application repository. Open the application repository as your workspace so that MuleSoft Vibes finds the directory.
+If your team's rules and skills are in a dedicated repository and your application code is in a different repository, list the shared folder first in the `.code-workspace` file. Or copy `.afv/rules/` and `.afv/skills/` into the first project. MuleSoft Vibes doesn't read those directories from later folders.
 
 [[verify-shared-rules-skills]]
 == Verify the Shared Rules and Skills
@@ -109,8 +114,8 @@ To confirm that MuleSoft Vibes loaded the files from the repository:
 . In the MuleSoft Vibes panel, click the *Rules/Workflows* icon.
 . Select *Workspace Rules*.
 +
-The Markdown rules from `.a4drules/` are listed and active. There's no need to add them again in *Settings*.
-. Check that each skill in `.a4drules/skills/` is available as a workspace skill.
+The Markdown rules from `.afv/rules/` are listed and active. You must not add them again in *Settings*.
+. Check that each skill in `.afv/skills/` is available as a workspace skill.
 
 MuleSoft Vibes applies the workspace rules to every message that you send in that workspace, and loads a skill when your message matches the skill description.
 
@@ -129,14 +134,26 @@ After a teammate clones the repository and opens it in Anypoint Code Builder, bo
 
 If the shared rules don't appear in *Workspace Rules*, verify the following:
 
-* You opened the cloned repository as your workspace, not a parent or child folder.
-* `.a4drules` is at the root of the open folder.
-* The rules are Markdown files in `.a4drules/`.
+* You opened the folder that contains `.afv/` as the first folder in the workspace, not a parent or child folder.
+* `.afv/rules/` is in that first folder.
+* The rules are Markdown files in `.afv/rules/`.
+* In a multi-root workspace, the shared folder is listed first in the `.code-workspace` file.
 
 If a shared skill isn't available in the workspace, you must verify:
 
-* The skill is a directory in `.a4drules/skills/`, and the directory contains a `SKILL.md` file.
+* The skill is a directory in `.afv/skills/`, and the directory contains a `SKILL.md` file.
 * Your local clone includes the latest commits. Pull the changes if a teammate added the skill after you cloned the repository.
+
+[[migrate-from-a4drules]]
+== Migrate Rules and Skills
+
+MuleSoft Vibes 2.0 doesn't read `.a4drules`, and it doesn't migrate those files for you.
+
+. Move the rule files from `.a4drules/` to `.afv/rules/`.
+. Move each skill directory from `.a4drules/skills/` to `.afv/skills/`.
+. Reload the Anypoint Code Builder window.
+
+MuleSoft Vibes loads the rules and skills from the first folder in the workspace.
 
 == See Also
 

@@ -1,4 +1,4 @@
-= Workflows and Rules 
+= Workflows and Rules
 :page-aliases: a4d-workflows-commands.adoc
 
 
@@ -10,13 +10,15 @@ Use rules to enforce organizational conventions, ensure consistent error handlin
 
 You can define rules at two levels:
 
-* *Global* – Applies to all messages sent to Mulesoft Vibes.  
+* *Global* – Applies to all messages sent to MuleSoft Vibes.
 
-* *Workspace* – Applies only to the active workspace.
+* *Workspace* – Applies only to the active workspace. A workspace rule is a Markdown file in `.afv/rules/` in the first folder of the workspace. You can commit that file so the team shares the same standard.
 
-Workflows create predefined multi-step tasks that MuleSoft Vibes executes automatically.  
+Workflows create predefined multi-step tasks that MuleSoft Vibes executes automatically.
 
-Workflows let you streamline repeated development steps and can be triggered using slash commands (for example, `/workflow-name`) in the Mulesoft Vibes panel.
+Workflows let you streamline repeated development steps and can be triggered using slash commands (for example, `/workflow-name`) in the MuleSoft Vibes panel.
+
+MuleSoft Vibes reads workspace rules and skills only from the first folder in a multi-root workspace. To share one rules folder across projects, list that folder first in the `.code-workspace` file, or copy `.afv/rules/` and `.afv/skills/` into the first project. See xref:vibes-share-rules-skills-github.adoc[].
 
 [[add-workflows-or-rules]]
 == Add Workflows or Rules
@@ -32,6 +34,8 @@ Workflows let you streamline repeated development steps and can be triggered usi
 
 You can edit or delete existing rules and workflows from the same section.
 
+You can also add a workspace rule as a Markdown file in `.afv/rules/`. Commit the file if the team should share it, and then reload the Anypoint Code Builder window. Turning a rule on or off in the toolkit applies only to you. That switch isn't stored in the repository. To move existing rule files from `.a4drules/` to `.afv/rules/`, see xref:vibes-share-rules-skills-github.adoc#migrate-from-a4drules[].
+
 [[rule-examples]]
 === Rule Examples
 
@@ -43,7 +47,7 @@ You can use rules to guide how MuleSoft Vibes generates or validates content. Fo
 
 * *Security rule*: Ask MuleSoft Vibes to flag endpoints that expose sensitive data without authentication.
 
-Example rule text to enter in *Add Rule*:
+Example rule text to enter in *Add Rule*, or to save as a file in `.afv/rules/`:
 
 [source,text]
 ----
@@ -97,7 +101,7 @@ MuleSoft Vibes includes several built-in commands.
 | Report a malfunctioning output by creating a GitHub issue with the MuleSoft Vibes format.
 |===
 
-Workflows that you define also appear as commands under *Workflow Commands*.  
+Workflows that you define also appear as commands under *Workflow Commands*.
 You can trigger them the same way by typing `/` followed by the workflow name.
 
 Example command usage:
@@ -110,7 +114,9 @@ Example command usage:
 [[agents-md-rule]]
 == Use an AGENTS.md File as a Rule
 
-If the workspace contains an `AGENTS.md` file, MuleSoft Vibes loads it as a rule. Turn that rule off the same way that you turn off any other rule.
+If the first folder in the workspace contains an `AGENTS.md` file at its root, MuleSoft Vibes loads that file as a rule. Turn that rule off the same way that you turn off any other rule. The on/off switch applies only to you.
+
+MuleSoft Vibes doesn't read `CLAUDE.md` automatically. Mention that file with `@` in the message, or copy its contents into a rule file in `.afv/rules/`.
 
 MuleSoft Vibes also applies a built-in MuleSoft development rule. The rule always applies. It covers API-led connectivity, DataWeave 2.0, Anypoint connectors, MUnit tests, and project naming and structure.
 
