@@ -1,0 +1,287 @@
+= Enable Hybrid Post-Quantum Key Exchange in Anypoint Code Builder
+
+Post-Quantum Cryptography (PQC) uses hybrid key exchange to protect TLS 1.3 connections in Anypoint Code Builder from a future quantum computer. Java Development Kit (JDK) 8, 11, and 17 don't include this key exchange. Add the non-FIPS Bouncy Castle TLS provider, version 1.87 or later, to the JDK in your Anypoint Code Builder home folder.
+
+During a TLS handshake, the client and server agree on a shared secret that encrypts the connection. A sufficiently powerful quantum computer breaks the classic key exchange algorithms that establish this secret. An attacker records that traffic today and decrypts it in the future.
+
+Hybrid key exchange combines a classic elliptic-curve algorithm with ML-KEM, a module-lattice Key Encapsulation Mechanism (KEM). The connection stays secure as long as at least one of the two algorithms remains unbroken.
+
+After you enable hybrid post-quantum key exchange, Mule offers these TLS named groups, in this order of preference:
+
+* `X25519MLKEM768`
+* `SecP256r1MLKEM768`
+* `SecP384r1MLKEM1024`
+
+If the remote system doesn't support a hybrid named group, the connection uses a classic named group. Classic groups include `x25519`, `secp256r1`, and `secp384r1`. Mule doesn't offer post-quantum-only named groups, such as `mlkem768`.
+
+For a standalone Mule runtime, CloudHub 2.0, or Runtime Fabric, see xref:mule-runtime::pqc-support.adoc[Post-Quantum Cryptography Support].
+
+== Before You Begin
+
+* Close Visual Studio Code (VS Code), including Anypoint Code Builder, before you edit the files in this topic.
+* Turn off xref:ref-mule-settings.adoc#setting-fips-enabled[*Mule > Runtime: Fips Enabled*]. Don't add the non-FIPS Bouncy Castle JAR files to a FIPS environment. See xref:start-fips-compliance.adoc[].
+* Use `<ACB home>` for the `AnypointCodeBuilder` folder in your home directory. On Windows, that folder is `C:\Users\<your user>\AnypointCodeBuilder`. On macOS, it's `~/AnypointCodeBuilder`. The folder contains the `java` and `runtime` directories.
+* Write paths with `/`. On Windows, use `\`.
+* Back up `tls-default.conf` and `java.security` before you edit them.
+
+[[install-jdk]]
+== Install a Java Development Kit
+
+Anypoint Code Builder bundles JDK 17 in `<ACB home>/java/jdk-17.<version>`. If your project uses JDK 17, skip this section.
+
+JDK 8 and JDK 11 aren't bundled. If the JDK your project uses is in `<ACB home>/java/`, skip this section. To install a missing JDK:
+
+. Download the JDK archive from https://adoptium.net/temurin/releases/[Eclipse Temurin^]. Select the JDK version, your operating system, and your architecture. Select the JDK package, not the Java Runtime Environment (JRE) package. Download the archive (`.tar.gz` on macOS or `.zip` on Windows). Avoid the installer (`.pkg` or `.msi`), because the installer places the JDK in a different location.
++
+[NOTE]
+====
+For JDK 8 on a Mac with Apple silicon, download the x64 build. Eclipse Temurin publishes JDK 8 for Apple silicon as an x64 build only. The x64 build runs through Rosetta.
+====
+. Extract the archive and move the extracted folder into `<ACB home>/java/`.
+. Check the folder name. Anypoint Code Builder recognizes only certain names:
++
+* *JDK 11:* Keep the extracted name, `jdk-<version>`. For example, `jdk-11.0.33.1+1`.
+* *JDK 8:* Rename the folder to `jdk-8.0.<update>+1`. The Temurin JDK 8 archive extracts to a folder such as `jdk8u514-b01`. In that name, `514` is the update number, so rename the folder to `jdk-8.0.514+1`.
++
+|===
+|Extracted folder |Name Anypoint Code Builder recognizes
+
+|`jdk8u514-b01`
+|`jdk-8.0.514+1`
+
+|`jdk8u504-b01`
+|`jdk-8.0.504+1`
+|===
++
+Anypoint Code Builder doesn't recognize a name such as `jdk8u514-b01`, so that JDK doesn't appear in the JDK list.
+
+== Download the Bouncy Castle JAR Files
+
+Download the non-FIPS Bouncy Castle 1.87 JAR files from Maven Central (`org.bouncycastle`). Use version 1.87 or later:
+
+* https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.87/bcprov-jdk18on-1.87.jar[`bcprov-jdk18on-1.87.jar`]
+* https://repo1.maven.org/maven2/org/bouncycastle/bcutil-jdk18on/1.87/bcutil-jdk18on-1.87.jar[`bcutil-jdk18on-1.87.jar`]
+* https://repo1.maven.org/maven2/org/bouncycastle/bctls-jdk18on/1.87/bctls-jdk18on-1.87.jar[`bctls-jdk18on-1.87.jar`]
+
+If you download a later version, use that version's file names to copy the JAR files and to remove them.
+
+== Copy the JAR Files into the lib/boot Folder
+
+Copy the JAR files into the `lib/boot` folder of every Mule runtime version your projects use:
+
+[source,text]
+----
+<ACB home>/runtime/mule-enterprise-standalone-<version>/lib/boot/
+----
+
+== Enable TLS 1.3 in the Mule Runtime
+
+Hybrid named groups apply only to TLS 1.3 connections. TLS 1.2 connections continue to use classic key exchange. Some Mule runtime versions, such as 4.4 and 4.6, don't include TLS 1.3 by default.
+
+. Open `<ACB home>/runtime/mule-enterprise-standalone-<version>/conf/tls-default.conf`.
+. Find the `enabledProtocols` line. If the line doesn't include `TLSv1.3`, add `TLSv1.3` at the end of the list. For example, change:
++
+[source,text]
+----
+enabledProtocols=TLSv1.1,TLSv1.2
+----
++
+to:
++
+[source,text]
+----
+enabledProtocols=TLSv1.1,TLSv1.2,TLSv1.3
+----
+. If the line includes `TLSv1.3`, such as in Mule 4.13, skip this step.
+
+== Register the Bouncy Castle Provider
+
+Configure the security properties in the `java.security` file of your JDK. Replace the `SunJSSE` provider with the Bouncy Castle TLS provider, register `SunJSSE` in the next unused provider position, and set the key manager algorithm.
+
+Use the procedure for your project's JDK. JDK vendors ship different provider lists in `java.security`. Replace the entry that registers `SunJSSE` with the Bouncy Castle TLS provider, and register `SunJSSE` in the next unused provider position.
+
+[[jdk-11-and-17]]
+=== Register the Provider for Java 11 and Java 17
+
+. Open the security configuration file of the JDK your project uses. The file is `conf/security/java.security`, inside the JDK home (the folder that contains `bin/` and `conf/`):
++
+[source,text]
+----
+<ACB home>/java/jdk-<version>/conf/security/java.security
+----
++
+On macOS, the JDK home is `<ACB home>/java/jdk-<version>/Contents/Home`. On Windows, the JDK home is the `jdk-<version>` folder.
++
+[NOTE]
+====
+If you downloaded the JDK with a browser on macOS, remove the quarantine attribute before you open the JDK. Otherwise, macOS reports damage and refuses to open the JDK:
+
+[source,console]
+----
+xattr -dr com.apple.quarantine <ACB home>/java/jdk-<version>
+----
+====
+. Find the `security.provider.N=` list and replace this line:
++
+[source,text]
+----
+security.provider.4=SunJSSE
+----
++
+with:
++
+[source,text]
+----
+security.provider.4=org.bouncycastle.jsse.provider.BouncyCastleJsseProvider org.bouncycastle.jce.provider.BouncyCastleProvider
+----
+. Register `SunJSSE` in the next unused provider position. Find the last `security.provider.N=` entry and use `N+1`. For example, if the last entry is `security.provider.13=SunPKCS11`, add:
++
+[source,text]
+----
+security.provider.14=SunJSSE
+----
++
+Number the providers in sequence. A skipped number causes the JDK to ignore `SunJSSE`, and the JDK reports no error.
+. Replace:
++
+[source,text]
+----
+ssl.KeyManagerFactory.algorithm=SunX509
+----
++
+with:
++
+[source,text]
+----
+ssl.KeyManagerFactory.algorithm=PKIX
+----
+
+=== Register the Provider for Java 8
+
+JDK 8 stores the security file in a different path and accepts only provider class names. It also stops reading the provider list at the first gap in the numbering.
+
+. Open the JDK 8 security configuration file. The file is `jre/lib/security/java.security`, inside the JDK home:
++
+[source,text]
+----
+<ACB home>/java/jdk-8.0.<update>+1/jre/lib/security/java.security
+----
++
+On macOS, the JDK home is `<ACB home>/java/jdk-8.0.<update>+1/Contents/Home`. On Windows, the JDK home is the `jdk-8.0.<update>+1` folder. If you downloaded the JDK with a browser on macOS, remove the quarantine attribute. See <<jdk-11-and-17>>.
+. Find the `security.provider.N=` list and replace this line:
++
+[source,text]
+----
+security.provider.4=com.sun.net.ssl.internal.ssl.Provider
+----
++
+with:
++
+[source,text]
+----
+security.provider.4=org.bouncycastle.jsse.provider.BouncyCastleJsseProvider org.bouncycastle.jce.provider.BouncyCastleProvider
+----
+. Register the original provider in the next unused provider position, using the full class name. Find the last `security.provider.N=` entry and use `N+1`. For example, if the last entry is `security.provider.10=...`, add:
++
+[source,text]
+----
+security.provider.11=com.sun.net.ssl.internal.ssl.Provider
+----
++
+Number the providers in sequence. JDK 8 stops reading the list at the first skipped number and ignores the providers after it.
+. Replace:
++
+[source,text]
+----
+ssl.KeyManagerFactory.algorithm=SunX509
+----
++
+with:
++
+[source,text]
+----
+ssl.KeyManagerFactory.algorithm=PKIX
+----
+
+== Add the Bouncy Castle Properties
+
+Add this argument to xref:ref-mule-settings.adoc#setting-mule-args[*Mule › Runtime: Default Arguments*]. The `-M` prefix passes the argument to the Mule runtime:
+
+[source,text]
+----
+-M-Dorg.bouncycastle.jsse.hostname_check_cn_fallback=true
+----
+
+Host name verification succeeds for a remote server certificate that lists the host name only in the Common Name (CN) after you set this property. The certificate doesn't list the host name in the Subject Alternative Name (SAN) extension.
+
+If you use JDK 8, also add:
+
+[source,text]
+----
+-M-Dorg.bouncycastle.jsse.client.assumeOriginalHostName=true
+----
+
+Separate multiple arguments with a space. Anypoint Code Builder applies this setting to each run and each debug session of a Mule application. See xref:int-run-mule-apps-with-properties.adoc[].
+
+== Verify the Negotiated Key Exchange
+
+To confirm that a connection uses hybrid key exchange, send an HTTPS request from a Mule application. Use an endpoint that reports the negotiated key exchange, such as `https://pq.cloudflareresearch.com/cdn-cgi/trace`. The response includes `kex=X25519MLKEM768` if the connection uses hybrid key exchange.
+
+. In a Mule application that you run in Anypoint Code Builder, add the request. For example:
++
+[source,xml]
+----
+<http:request-config name="Trace-request-config">
+    <http:request-connection protocol="HTTPS" host="pq.cloudflareresearch.com" port="443"/>
+</http:request-config>
+
+<http:request method="GET" path="/cdn-cgi/trace" config-ref="Trace-request-config"/>
+----
+. Run the application and send a request to the flow.
+. Check the response for `kex=X25519MLKEM768`.
+
+If the response shows a different `kex` value, or the request fails with `handshake_failure`, confirm that you turned on TLS 1.3. Also confirm that the non-FIPS Bouncy Castle JAR files and the `java.security` changes are in place.
+
+[NOTE]
+====
+The `-Djavax.net.debug` property logs only handshakes run by the default JDK TLS provider. After you enable hybrid post-quantum key exchange, this property doesn't print TLS handshake details.
+====
+
+To require the server to select `X25519MLKEM768`, add this argument to *Mule › Runtime: Default Arguments*. Then send a request to a server that supports hybrid post-quantum key exchange, such as `https://anypoint.mulesoft.com`:
+
+[source,text]
+----
+-M-Djdk.tls.namedGroups=X25519MLKEM768
+----
+
+Without the Bouncy Castle TLS provider, the request fails with `contains no supported named groups`. Remove this argument after you test. With this argument in place, connections to servers that don't support hybrid post-quantum key exchange fail.
+
+== Troubleshooting
+
+* *The connection succeeds but doesn't use a hybrid named group, or the request fails with `contains no supported named groups`:* Confirm that the non-FIPS Bouncy Castle JAR files are in the `lib/boot` folder of the Mule runtime your project uses. Confirm that you edited the `java.security` file of that project's JDK.
+* *The JDK doesn't appear in Anypoint Code Builder:* Check the JDK folder name in `<ACB home>/java/`. Use `jdk-<version>`, for example `jdk-11.0.33.1+1`, or `jdk-8.0.<update>+1` for JDK 8. See <<install-jdk>>.
+
+[[limitations]]
+== Limitations
+
+* Hybrid post-quantum key exchange isn't supported if Mule runs in FIPS security mode. Don't add the non-FIPS Bouncy Castle JAR files to a FIPS environment. For FIPS requirements in Anypoint Code Builder, see xref:start-fips-compliance.adoc[].
+* After you enable hybrid post-quantum key exchange, Mule uses a different TLS provider. Test your applications before you use this configuration in production. Check applications that rely on specific TLS cipher suites or on custom security providers.
+* Every application that runs on a Mule runtime installation uses the non-FIPS Bouncy Castle JAR files in that installation's `lib/boot` folder. Each installation is one `mule-enterprise-standalone-<version>` folder under `<ACB home>/runtime/`. If an application or connector includes a different Bouncy Castle version, test that application with these JAR files before you use hybrid post-quantum key exchange in production.
+* The Bouncy Castle provider adds algorithms that the default JDK doesn't include. If an application uses one of these algorithms, disabling hybrid post-quantum key exchange later can break that application.
+* Host name verification succeeds for a remote server certificate that lists the host name only in the Common Name (CN) after you set `org.bouncycastle.jsse.hostname_check_cn_fallback=true`. The certificate doesn't list the host name in the Subject Alternative Name (SAN) extension.
+* A new JDK, a new Mule runtime, or an Anypoint Code Builder extension update doesn't keep these changes. An extension update can also replace the bundled JDK 17. Repeat the procedure for each new JDK and each new Mule runtime version.
+
+== Disable Hybrid Post-Quantum Key Exchange
+
+To disable hybrid post-quantum key exchange in Anypoint Code Builder:
+
+. Remove the non-FIPS Bouncy Castle JAR files from the `lib/boot` folder of Mule runtime. If you added `TLSv1.3` to `enabledProtocols` in `conf/tls-default.conf`, remove it.
+. Remove the `-M-Dorg.bouncycastle` arguments from *Mule › Runtime: Default Arguments*. If you added `-M-Djdk.tls.namedGroups=X25519MLKEM768` for a test, remove that argument too.
+. Restore the original `java.security` lines. Set `security.provider.4=SunJSSE`. On JDK 8, set `security.provider.4=com.sun.net.ssl.internal.ssl.Provider`. Remove the extra provider entry you added, and set `ssl.KeyManagerFactory.algorithm=SunX509`.
+
+== See Also
+
+* xref:mule-runtime::pqc-support.adoc[]
+* xref:start-fips-compliance.adoc[]
+* xref:ref-mule-settings.adoc#setting-mule-args[Mule › Runtime: Default Arguments]
+* xref:int-run-mule-apps-with-properties.adoc[]
