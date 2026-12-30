@@ -160,6 +160,8 @@ Enable FIPS compliance mode for your Mule applications. When enabled, the embedd
 
 Enabling this setting automatically configures BCFIPS libraries, generates a custom `java.security` file, creates a BCFKS-format keystore, and updates each Mule application run configuration with the required FIPS parameters.
 
+Hybrid post-quantum key exchange isn't supported when Mule runtime runs in FIPS security mode. Turn this setting off before you configure hybrid post-quantum key exchange. See xref:start-hybrid-pqc-tls.adoc[]. Don't add the non-FIPS Bouncy Castle JAR files while this setting is on.
+
 For more information, see xref:start-fips-compliance.adoc[].
 
 [[setting-fips-mode]]
